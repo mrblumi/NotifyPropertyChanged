@@ -1,0 +1,21 @@
+name: Renovate
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 4 * * *'
+jobs:
+  renovate:
+    runs-on: linux
+    steps:
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24.*'
+      - name: Run Renovate
+        run: npx --yes renovate
+        env:
+          NPM_CONFIG_LOGLEVEL: error
+          RENOVATE_ENDPOINT: https://git.blueml-online.de/api/v1/
+          RENOVATE_PLATFORM: forgejo
+          RENOVATE_REPOSITORIES: ${{ github.repository }}
+          RENOVATE_TOKEN: ${{ secrets.RENOVATE_TOKEN }}
