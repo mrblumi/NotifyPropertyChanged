@@ -1,0 +1,25 @@
+name: Build
+on:
+  push:
+  pull_request:
+jobs:
+  ci:
+    runs-on: linux
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+          skip-lts-prepass: true
+      - name: Restore nuget packages
+        run: dotnet restore
+      - name: Run linter
+        run: dotnet format --verify-no-changes
+      - name: Run build
+        run: dotnet build --configuration Release --no-restore  
+      - name: Run unit tests
+        run: dotnet test --configuration Release --no-build
+      - name: Run packaging
+        run: dotnet pack --configuration Release --no-build
