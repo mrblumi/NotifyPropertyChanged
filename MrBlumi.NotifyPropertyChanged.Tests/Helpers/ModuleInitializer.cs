@@ -1,13 +1,16 @@
-﻿using System.Runtime.CompilerServices;
-
-namespace MrBlumi.NotifyPropertyChanged.Tests.Helpers;
+﻿namespace MrBlumi.NotifyPropertyChanged.Tests.Helpers;
 
 public static class ModuleInitializer
 {
-    [ModuleInitializer]
-    public static void Initialize()
+    [Before(TestDiscovery)]
+    public static Task Configure(BeforeTestDiscoveryContext context)
     {
+        context.Settings.Reporting.HtmlReportEnabled = false;
+        context.Settings.Reporting.JsonReportEnabled = false;
+
         VerifySourceGenerators.Initialize();
-        Verifier.UseProjectRelativeDirectory("Snapshots");
+        UseProjectRelativeDirectory("Snapshots");
+
+        return Task.CompletedTask;
     }
 }

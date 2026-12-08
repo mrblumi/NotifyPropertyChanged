@@ -5,7 +5,7 @@ namespace MrBlumi.NotifyPropertyChanged.Tests;
 public class NestedStructureHandlingTests : TestBase
 {
 
-    [Fact]
+    [Test]
     public Task SupportRootNamespace() =>
         Verify("""
             using System.ComponentModel;
@@ -18,7 +18,7 @@ public class NestedStructureHandlingTests : TestBase
             }
             """);
 
-    [Fact]
+    [Test]
     public Task SupportNestedNamespaces() =>
         Verify("""
             using System.ComponentModel;
@@ -37,7 +37,7 @@ public class NestedStructureHandlingTests : TestBase
             }
             """);
 
-    [Fact]
+    [Test]
     public Task SupportNestedTypeStructures() =>
         Verify("""
             using System.ComponentModel;

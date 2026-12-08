@@ -4,7 +4,7 @@ namespace MrBlumi.NotifyPropertyChanged.Tests;
 
 public class NotifyPropertyChangedPatternTests : TestBase
 {
-    [Fact]
+    [Test]
     public Task ImplementNotifyPropertyChangedPattern() =>
         Verify("""
             using System.ComponentModel;
@@ -19,7 +19,7 @@ public class NotifyPropertyChangedPatternTests : TestBase
             }
             """);
 
-    [Fact]
+    [Test]
     public Task ImplementNotifyPropertyChangedPatternForMultipleProperties() =>
         Verify("""
             using System.ComponentModel;
@@ -37,7 +37,7 @@ public class NotifyPropertyChangedPatternTests : TestBase
             }
             """);
 
-    [Fact]
+    [Test]
     public Task ImplementNotifyPropertyChangedPatternForMultipleTypes() =>
         Verify("""
             using System.ComponentModel;

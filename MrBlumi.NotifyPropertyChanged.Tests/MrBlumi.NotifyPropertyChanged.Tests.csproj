@@ -2,7 +2,7 @@
 	<ItemGroup>
 		<PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
 		<PackageReference Include="Verify.SourceGenerators" />
-		<PackageReference Include="Verify.XunitV3" />
+		<PackageReference Include="Verify.TUnit" />
 	</ItemGroup>
 	<ItemGroup>
 	  <ProjectReference Include="..\MrBlumi.NotifyPropertyChanged.Abstractions\MrBlumi.NotifyPropertyChanged.Abstractions.csproj" />

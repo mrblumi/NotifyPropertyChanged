@@ -9,11 +9,7 @@
   </PropertyGroup>
 
   <ItemGroup Condition="$(MSBuildProjectName.EndsWith('Tests'))">
-    <Content Include="..\xunit.runner.json" Link="xunit.runner.json" />
-    <PackageReference Include="Microsoft.NET.Test.Sdk" />
-    <PackageReference Include="xunit.v3" />
-    <PackageReference Include="xunit.runner.visualstudio" />
-    <Using Include="Xunit" />
+    <PackageReference Include="TUnit" />
   </ItemGroup>
   
 </Project>

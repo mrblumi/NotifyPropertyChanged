@@ -4,7 +4,7 @@ namespace MrBlumi.NotifyPropertyChanged.Tests;
 
 public class ModifierHandlingTests : TestBase
 {
-    [Fact]
+    [Test]
     public Task RespectClassModifiers() =>
         Verify("""
             using System.ComponentModel;
@@ -17,7 +17,7 @@ public class ModifierHandlingTests : TestBase
             }
             """);
 
-    [Fact]
+    [Test]
     public Task RespectPropertyModifiers() =>
         Verify("""
             using System.ComponentModel;
@@ -33,7 +33,7 @@ public class ModifierHandlingTests : TestBase
             }
             """);
 
-    [Fact]
+    [Test]
     public Task RespectAccessorModifiers() =>
         Verify("""
             using System.ComponentModel;

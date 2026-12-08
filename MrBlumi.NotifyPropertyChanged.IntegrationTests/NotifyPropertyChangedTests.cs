@@ -1,4 +1,3 @@
-using AwesomeAssertions;
 using MrBlumi.NotifyPropertyChanged.Abstractions;
 using System.ComponentModel;
 
@@ -6,8 +5,8 @@ namespace MrBlumi.NotifyPropertyChanged.IntegrationTests;
 
 public partial class NotifyPropertyChangedTests
 {
-    [Fact]
-    public void WhenAnnotatedPropertiesAreChangedTheEventIsRaised()
+    [Test]
+    public async Task WhenAnnotatedPropertiesAreChangedTheEventIsRaised()
     {
         //arrange
         var dummy = new Dummy { StringProperty = "Foo" };
@@ -21,8 +20,8 @@ public partial class NotifyPropertyChangedTests
         dummy.StringProperty = "Bar";
 
         //assert
-        receivedSender.Should().Be(dummy);
-        receivedEventArgs.Should().BeEquivalentTo(new { PropertyName = nameof(Dummy.StringProperty) });
+        await Assert.That(receivedSender).IsEqualTo(dummy);
+        await Assert.That(receivedEventArgs).IsEquivalentTo(new { PropertyName = nameof(Dummy.StringProperty) });
     }
 
     public partial class Dummy
