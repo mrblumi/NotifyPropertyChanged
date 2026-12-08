@@ -4,7 +4,7 @@ namespace MrBlumi.NotifyPropertyChanged.Tests;
 
 public class NestedStructureHandlingTests : TestBase
 {
-    
+
     [Fact]
     public Task SupportRootNamespace() =>
         Verify("""
@@ -17,7 +17,7 @@ public class NestedStructureHandlingTests : TestBase
                 public partial string StringProperty { get; set; }
             }
             """);
-    
+
     [Fact]
     public Task SupportNestedNamespaces() =>
         Verify("""
@@ -36,7 +36,7 @@ public class NestedStructureHandlingTests : TestBase
                 }
             }
             """);
-    
+
     [Fact]
     public Task SupportNestedTypeStructures() =>
         Verify("""

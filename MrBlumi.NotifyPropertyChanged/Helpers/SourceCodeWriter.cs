@@ -18,7 +18,7 @@ public class SourceCodeWriter(FullTypeToGenerate fullType)
         if (fullType.Namespace is not null)
         {
             builder.AppendLine($"namespace {fullType.Namespace};");
-            builder.AppendLine();            
+            builder.AppendLine();
         }
 
         foreach (var type in fullType.TypeHierarchie.AsEnumerable())
@@ -26,7 +26,7 @@ public class SourceCodeWriter(FullTypeToGenerate fullType)
             builder.AppendLine($"{string.Join(" ", type.Modifiers)} {type.Keyword} {type.Name}");
             builder.OpenBlock();
         }
-        
+
         builder.AppendLine($"public event PropertyChangedEventHandler? PropertyChanged;");
         builder.AppendLine();
         builder.AppendLine($"private void SetProperty<T>(ref T field, T value, [CallerMemberName] string? propertyName = null)");
@@ -42,15 +42,15 @@ public class SourceCodeWriter(FullTypeToGenerate fullType)
         {
             builder.AppendLine($"{string.Join(" ", property.Modifiers)} {property.Type} {property.Name}");
             builder.OpenBlock();
-            builder.AppendLine($"{string.Join(" ", [..property.Getter.Modifiers, property.Getter.Keyword])};");
-            builder.AppendLine($"{string.Join(" ", [..property.Setter.Modifiers, property.Setter.Keyword])} => SetProperty(ref field, value);");
+            builder.AppendLine($"{string.Join(" ", [.. property.Getter.Modifiers, property.Getter.Keyword])};");
+            builder.AppendLine($"{string.Join(" ", [.. property.Setter.Modifiers, property.Setter.Keyword])} => SetProperty(ref field, value);");
             builder.CloseBlock();
             builder.AppendLine();
         }
 
         while (builder.Indent > 0) builder.CloseBlock();
         builder.RemoveLine();
-        
+
         return builder;
     }
 }
