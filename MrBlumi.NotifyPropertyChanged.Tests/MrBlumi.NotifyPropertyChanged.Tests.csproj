@@ -1,11 +1,16 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-	<ItemGroup>
-		<PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
-		<PackageReference Include="Verify.SourceGenerators" />
-		<PackageReference Include="Verify.TUnit" />
-	</ItemGroup>
-	<ItemGroup>
-	  <ProjectReference Include="..\MrBlumi.NotifyPropertyChanged.Abstractions\MrBlumi.NotifyPropertyChanged.Abstractions.csproj" />
-	  <ProjectReference Include="..\MrBlumi.NotifyPropertyChanged\MrBlumi.NotifyPropertyChanged.csproj" />
-	</ItemGroup>
+  <ItemGroup>
+    <Compile Remove="Snapshots\*.g.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
+    <PackageReference Include="SnapshotAssertions.TUnit" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\MrBlumi.NotifyPropertyChanged.Abstractions\MrBlumi.NotifyPropertyChanged.Abstractions.csproj" />
+    <ProjectReference Include="..\MrBlumi.NotifyPropertyChanged\MrBlumi.NotifyPropertyChanged.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Snapshots\*.g.cs" Link="Snapshots\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>
