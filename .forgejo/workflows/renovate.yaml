@@ -14,6 +14,7 @@ jobs:
       - name: Run Renovate
         run: npx --yes renovate
         env:
+          GITHUB_COM_TOKEN: ${{ secrets.RENOVATE_GITHUB_COM_TOKEN }}
           NPM_CONFIG_LOGLEVEL: error
           RENOVATE_ENDPOINT: https://git.blueml-online.de/api/v1/
           RENOVATE_PLATFORM: forgejo
